@@ -24,3 +24,9 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - Lying characters: rotate `body`, then check head and pillow.
 - Side characters cut by the 9:16 frame: move the camera to a diagonal.
 - Reset everything a shot changes in `restore()`.
+- Captions sit at 70% of the height: keep signs, cards and number plates that must be read above 60%.
+- `puff` clouds that move toward the camera fill the screen: keep the size under 0.2 there. Look at the MIDDLE of each shot too (`snap.py 230 m.jpg mid 16`), not only the ends.
+- Open mouths in `face()` drew the tongue outline as a black ring: begin the mouth path again before the last stroke.
+- A big object in the sky or sea (a sun with a face) must be turned to the camera; an additive glow in front of it hides the face.
+- Change only a few shots after a full render: `python3 render.py 0 1 16,26` renders those shot numbers, then run build.sh without its `rm -rf seg` line.
+- Extra voices from tts (crowd laughter, a second character) make good sound effects. Give a new story a new narrator voice, new music and a new set.
