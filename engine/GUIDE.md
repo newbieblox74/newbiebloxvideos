@@ -1,0 +1,26 @@
+# Making a new "In this town" Short
+
+main.js holds the finished example (Every Lie Makes Your House Taller). Copy its structure, never its story.
+
+## Order of work
+1. `./setup.sh`
+2. Write the story as `lines.json` (id, sentence). 200 to 260 words, 60 to 75 seconds.
+3. `python3 tts.py` makes vo.wav and timing.json (a time for every word). Set the pauses in `gap` and speeds in `slow` for the new ids. A failed alignment falls back to an estimate.
+4. Write new sets, characters, props and shots in world.js / main.js. Shots use `S(id)`, `E(id)`, `Wd(id, wordIndex)` so pictures hit the words.
+5. `npx esbuild main.js --bundle --outfile=bundle.js`, then `python3 snap.py 230 s.jpg ends 12` and LOOK at the image. Fix, repeat. Then look at a few frames with `python3 snap.py 720 b.jpg t1,t2,t3 3`.
+6. Rewrite the cue times in audio.py and the red words in caps.py for the new ids, then run both.
+7. `./build.sh out.mp4` (about 15 minutes, run it in the background). Look at a contact sheet of the result.
+
+## Story formula
+Rule in the first sentence (0 to 3 s), 3 to 5 quick funny proofs, a kid with the worst version of the problem, a test, a win that uses the exact words of the rule, one short last line that flips the start. The rule must be visible as an object or a number.
+
+## Look
+A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes to a face. A new face expression in almost every shot. Captions: one word, lowercase, white with black outline, y = 1352 of 1920.
+
+## Mistakes already made once
+- Street lamps, trees or props in front of faces: check every shot at its start and its end.
+- Dark faces: put the sun on the camera's side (`DL`, `DR`).
+- Hair cap line across the forehead; hair poking through hats (`top`).
+- Lying characters: rotate `body`, then check head and pillow.
+- Side characters cut by the 9:16 frame: move the camera to a diagonal.
+- Reset everything a shot changes in `restore()`.

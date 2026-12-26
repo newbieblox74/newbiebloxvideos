@@ -1,0 +1,7 @@
+node_modules
+models
+seg
+bundle.js
+*.wav
+*.jpg
+package*.json
