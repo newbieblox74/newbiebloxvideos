@@ -30,3 +30,10 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - A big object in the sky or sea (a sun with a face) must be turned to the camera; an additive glow in front of it hides the face.
 - Change only a few shots after a full render: `python3 render.py 0 1 16,26` renders those shot numbers, then run build.sh without its `rm -rf seg` line.
 - Extra voices from tts (crowd laughter, a second character) make good sound effects. Give a new story a new narrator voice, new music and a new set.
+- Big crowds (312 ducks): merge one animal into one coloured shape and draw it with InstancedMesh. Keep the space between two animals wider than the animal, or they cut into each other and flicker.
+- Captions can cover a chin or mouth in close shots: aim the camera a bit lower so the mouth sits above 65% of the height. Check this again on the finished video, with captions on.
+- Three people side by side get cut at the edges: put the middle one 2 steps back and the camera about 18 units away.
+- Water at night turns too dark blue: give it a light colour (`#6fb3cf`).
+- A deep flood: hide flags and ropes that hang lower than the water.
+- `grin` in `face()` still draws the tongue ring in this lib.js: draw the mouth path again before the last stroke.
+- Give each speaking character their own voice in tts.py (voice, pitch, speed as a third value in `lines.json`). Plucked string notes in audio.py must be tuned (the loop is half a sample longer than you think).
