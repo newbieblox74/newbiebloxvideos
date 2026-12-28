@@ -37,3 +37,12 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - A deep flood: hide flags and ropes that hang lower than the water.
 - `grin` in `face()` still draws the tongue ring in this lib.js: draw the mouth path again before the last stroke.
 - Give each speaking character their own voice in tts.py (voice, pitch, speed as a third value in `lines.json`). Plucked string notes in audio.py must be tuned (the loop is half a sample longer than you think).
+
+- Giants: use the same character at scale 5 to 9. Put a small character on the giant by adding it to the giant's `torso` with scale `small / giant` (shoulder top is y = 1.0, x = 1.5). Hide the trees or houses near the camera in those shots.
+- Something that must only show as two lights in the dark: hide every other mesh of it and bring the fog near for that shot, then reset both in `restore()`.
+- Big props next to a house: roof edges reach 3 units past the wall and poke through. Keep props outside that.
+- `T.leaf` on round shapes looks like grey stones. Use a softer texture for trees, fur and cheeks.
+- A door-high crowd hides a TV or sign behind it: write the words in the top half of the screen.
+- The number chip (`FOUND! 1:00`) is a plane fixed in front of the camera. Move its height for each shot so it never covers a face.
+- Green ground under an orange lamp turns bright green: use a blue-grey ground and a pinker lamp.
+- Say "boom" and a boom sound at the same time: keep the sound lower, or the word is lost.
