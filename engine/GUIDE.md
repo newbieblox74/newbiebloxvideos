@@ -46,3 +46,12 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - The number chip (`FOUND! 1:00`) is a plane fixed in front of the camera. Move its height for each shot so it never covers a face.
 - Green ground under an orange lamp turns bright green: use a blue-grey ground and a pinker lamp.
 - Say "boom" and a boom sound at the same time: keep the sound lower, or the word is lost.
+- Draw two thin lines at 67.8% and 73.2% of the height on every `snap.py` picture. No face may sit between them, that is where the caption goes. This shows the problem before the full render.
+- A crowd and a sign in one shot: hang the sign lower for that shot, so faces sit near 60% and the sign near 25%.
+- Floating characters: put the group at the middle of the body (`body.position.y = -3.2`), then turn it freely. Use two columns and one person far back in the middle, or arms and legs cut into each other.
+- Hats on `hair()`: make the hat band at least 0.82 wide, or the hair pokes through.
+- Dark things in space (engine, underside) turn black: add a soft light from below.
+- A sneeze or bow: tilt the head less than 0.1, or the face is hidden.
+- Words written on a planet: put the picture on a small patch of the ball (part of a sphere), not on the whole ball, or the letters melt together.
+- A sitting character in a tub: hide the legs, they poke through.
+- Voices used so far here: am_puck (house), bf_emma (sneeze). Kokoro says "Achoo!" and "Poof!" well. For a crowd sneeze, mix ten voices with small delays.
