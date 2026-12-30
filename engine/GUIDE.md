@@ -55,3 +55,13 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - Words written on a planet: put the picture on a small patch of the ball (part of a sphere), not on the whole ball, or the letters melt together.
 - A sitting character in a tub: hide the legs, they poke through.
 - Voices used so far here: am_puck (house), bf_emma (sneeze). Kokoro says "Achoo!" and "Poof!" well. For a crowd sneeze, mix ten voices with small delays.
+- The soft glow at the end of build.sh gave a pink colour cast to the earlier videos. Fixed: the blend now runs in `gbrp`. Do not change it back.
+- `lib.js` is fixed: `grin` no longer draws the tongue ring. New faces: `angrytalk`, `evil`, `evilgrin`, `hopeful`, `tiredsad`.
+- `snap.py` now draws the two caption lines by itself.
+- `python3 heard.py` prints what a speech recogniser hears in vo.wav next to the script. Use it to choose a clear voice, because nobody can listen here. `am_fenrir` with pitch 1.12 and speed 1.02 was the clearest (used for the crown story, Baron: `bm_george`, pitch 0.92). `bm_fable` came out slow and unclear.
+- The render uses two processes that each draw every second shot. Anything that changes over time (a sign, a number) must be set in every shot from its time, never left over from the shot before.
+- One set looks like many: put all fixed things of the set in one group and turn that group by another angle for each shot (`turn(a)`). Characters and light stay where they are. Check that no big prop lands in front of the camera.
+- A camera behind a throne or a hanging sign goes through it: hide that prop for the shot and show it again in `restore()`.
+- Point lights near a face burn it out and turn teal clothes green: keep the lantern under 12 and nearly white.
+- A plate in a hand stands up on its edge: turn it by the opposite of the arm angle.
+- Crowd of 500: 6 merged people with vertex colours, InstancedMesh, eyes and mouth as small boxes. Fast enough.

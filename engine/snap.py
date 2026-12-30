@@ -10,7 +10,7 @@ with sync_playwright() as p:
     T=[a+(z-a)*f for a,z in sh for f in ([.5] if ts=='mid' else [.08,.92])] if ts in('mid','ends') else [float(x) for x in ts.split(',')]
     ims=[];t0=time.time()
     for t in T:
-        im=cv2.imdecode(np.frombuffer(base64.b64decode(pg.evaluate(f'grab({t})')),np.uint8),1);cv2.putText(im,f'{t:.1f}',(4,22),0,.7,(0,255,0),2);ims.append(im)
+        im=cv2.imdecode(np.frombuffer(base64.b64decode(pg.evaluate(f'grab({t})')),np.uint8),1);[cv2.line(im,(0,int(im.shape[0]*q)),(im.shape[1],int(im.shape[0]*q)),(255,255,0),1) for q in(.678,.732)];cv2.putText(im,f'{t:.1f}',(4,22),0,.7,(0,255,0),2);ims.append(im)
     print('n',len(T),'s/frame',(time.time()-t0)/len(T),pg.evaluate('info()'))
     c=int(sys.argv[4]) if len(sys.argv)>4 else 8
     while len(ims)%c: ims.append(np.zeros_like(ims[0]))
