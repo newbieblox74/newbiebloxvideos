@@ -65,3 +65,11 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - Point lights near a face burn it out and turn teal clothes green: keep the lantern under 12 and nearly white.
 - A plate in a hand stands up on its edge: turn it by the opposite of the arm angle.
 - Crowd of 500: 6 merged people with vertex colours, InstancedMesh, eyes and mouth as small boxes. Fast enough.
+- Animals: `face()` now takes `muz` (light muzzle), `mask`, `scl` (white around the eyes) and `cheek`. Keep the 3D nose small (0.1) and at y = 0.01, or it hides the mouth. Glasses rings: x = 0.2, radius 0.165.
+- Things that break and come back: cut the shape into 12 to 26 pieces by nearest point, give each piece a place on the ground, and slide from the ground to home. Show the whole shape again at the end, so no cracks stay.
+- Steam or smoke over a bowl must stay low and pale, or it covers the face behind it.
+- Signs and gates near the camera block many shots. Give each one its own `visible` switch and hide it for the shot.
+- A close-up helper (`camera = nose direction + angle, distance from A to B`) makes good face shots at the first try.
+- `JOIN=1 ./build.sh out.mp4` joins the clips again without a new render (after `render.py 0 1 <shots>`). The last step also takes out a small green cast.
+- Voices of the sorry story: narrator `af_heart` (pitch 1.07, speed 1.13), Bruno `am_onyx`, Boris `bm_lewis`. "Two bowls of soup" was heard wrong, "soup for two" is clear.
+- A bank of colours for captions: do not put a red word on a red jumper.
