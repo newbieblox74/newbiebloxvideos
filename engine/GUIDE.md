@@ -73,3 +73,13 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - `JOIN=1 ./build.sh out.mp4` joins the clips again without a new render (after `render.py 0 1 <shots>`). The last step also takes out a small green cast.
 - Voices of the sorry story: narrator `af_heart` (pitch 1.07, speed 1.13), Bruno `am_onyx`, Boris `bm_lewis`. "Two bowls of soup" was heard wrong, "soup for two" is clear.
 - A bank of colours for captions: do not put a red word on a red jumper.
+- Two people next to each other: the picture is only 0.43 x distance wide (fov 42). Put them at x = -1.6 and 1.6 with the camera 12 to 13 units away.
+- Big comic words (HELLO!, BOING!) got cut at the edges. Draw them last in `renderAt`: move the word into camera space, make it at most 92% of the screen wide and push it back inside the screen. After that, no word is ever cut. Two words at the same time need different heights, or they lie on top of each other.
+- Things in bubbles: if the watcher can read the words inside, the people in the story could too. Put wavy lines in the bubble and show the word only when it pops.
+- Letters and papers seen from behind showed mirrored text: use one plane with the text and one plain plane with `side: BackSide`.
+- Pigtails that stick out flat look like horns. Turn them 2.2 rad or more from up.
+- Hats on `hair()` in big close-ups need a radius of 0.95, not 0.82.
+- Light lines on the sea floor and the water ceiling: additive opacity 0.15 and 0.28 is enough, more turns white.
+- A wave of the hand: use the arm that is far from the other person, or the hand covers a face.
+- `lib.js` has two new faces: `sleep` and `snore`. `build.sh` now keeps the sound peaks lower (they hit 0 dB before).
+- Voices of the bubble story: narrator `af_sky` (pitch 1.11, speed 1.05), Theo `am_michael` (pitch 1.3, speed 1.0). Both were the clearest of 12 tested for a child.
