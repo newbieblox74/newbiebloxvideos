@@ -83,3 +83,11 @@ A new shot about every 1.5 seconds. The camera always moves, mostly slow pushes 
 - A wave of the hand: use the arm that is far from the other person, or the hand covers a face.
 - `lib.js` has two new faces: `sleep` and `snore`. `build.sh` now keeps the sound peaks lower (they hit 0 dB before).
 - Voices of the bubble story: narrator `af_sky` (pitch 1.11, speed 1.05), Theo `am_michael` (pitch 1.3, speed 1.0). Both were the clearest of 12 tested for a child.
+- Shadows that act on their own: `extras.js` has `Puppet` (two dark copies of a character, pressed flat on the ground and on the wall at z = 0) and `setLight(D)`. Turn off `castShadow` on the real character. The renderer needs `stencil: true` and `localClippingEnabled = true`. A puppet at scale 1.6 to 2.3 stands next to its person. Poses read best from the front with arms and legs spread wide.
+- `extras.js` also has a sky with moods from noon to dusk, houses, pots, signs and a clock tower. Take parts from it, but do not use the same town again.
+- Before writing cameras: the picture is 0.43 x distance wide at fov 42. For two people or a person plus a shadow, start at distance 20 to 26. First try was too close in almost every shot.
+- Noon light straight from above makes walls grey. Use a second, lower light direction for the real sun (`LD`) and the steep one only for the puppets.
+- Dark shoes vanish under dark trousers: give a character bright shoes if the story needs the feet.
+- A hand prop that must not hide the face goes in the arm that is far from the camera.
+- pocketsphinx does not know invented names. Swap them for a similar word only for the timing (`ziggy` -> `piggy`, `grimble's` -> `grumbles`).
+- Voices of the shadow story: narrator `am_liam` (pitch 1.15, speed 1.06), the clearest of 10 tested for a boy (89% of words heard right). Miss Grimble `bf_isabella` (pitch 1.0, speed 1.02). Testing many voices is slow: about 1 minute for each voice.
